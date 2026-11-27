@@ -1114,3 +1114,5 @@ p, li { text-wrap: pretty; }
 @media (max-width: 860px) {
   .cleanup-only { grid-template-columns: 1fr; padding: var(--space-4); gap: var(--space-4); }
 }
+.tiers-info-grid-2 { grid-template-columns: repeat(2, 1fr); max-width: 860px; margin: 0 auto; }
+@media (max-width: 980px) { .tiers-info-grid-2 { grid-template-columns: 1fr; } }
