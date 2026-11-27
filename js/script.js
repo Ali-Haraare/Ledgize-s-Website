@@ -99,4 +99,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
   window.addEventListener("scroll", updateFabVisibility, { passive: true });
   updateFabVisibility();
+
+  // Open an FAQ answer when a link points straight at it (e.g. #faq-mess)
+  function openFaqFromHash(hash) {
+    if (!hash || hash.length < 2) return;
+    var target = document.getElementById(hash.slice(1));
+    if (target && target.tagName === "DETAILS") target.open = true;
+  }
+  openFaqFromHash(window.location.hash);
+  window.addEventListener("hashchange", function () { openFaqFromHash(window.location.hash); });
 });
