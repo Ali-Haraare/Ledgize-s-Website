@@ -1101,3 +1101,16 @@ p, li { text-wrap: pretty; }
 .tiers-info-link { display: inline-block; margin-top: 4px; color: var(--navy-text); font-weight: 600; border-bottom: 1px solid var(--gold); padding-bottom: 1px; }
 .tiers-info-link:hover { border-bottom-color: var(--navy-text); }
 .faq-item { scroll-margin-top: 96px; }
+
+/* Cleanup-only option under the pricing cards */
+.cleanup-only { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--space-5); align-items: center; margin-top: var(--space-5); padding: var(--space-5); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; scroll-margin-top: 96px; }
+.cleanup-copy .kicker-label { display: inline-block; margin-bottom: var(--space-2); }
+.cleanup-title { font-size: clamp(1.4rem, 2.2vw, 1.75rem); line-height: 1.2; color: var(--ink); margin-bottom: var(--space-2); }
+.cleanup-lead { font-size: 1rem; color: var(--muted); margin-bottom: var(--space-3); }
+.cleanup-get { padding: var(--space-4); background: var(--navy-pale); border-radius: 12px; }
+.cleanup-get-title { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy-text); margin-bottom: var(--space-2); }
+.cleanup-get .sample-list { margin-bottom: var(--space-3); }
+.cleanup-note { font-size: 0.86rem; color: var(--muted); padding-top: var(--space-2); border-top: 1px solid var(--line); }
+@media (max-width: 860px) {
+  .cleanup-only { grid-template-columns: 1fr; padding: var(--space-4); gap: var(--space-4); }
+}
