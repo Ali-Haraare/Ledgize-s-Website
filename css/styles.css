@@ -690,20 +690,49 @@ p, li { text-wrap: pretty; }
 .tiers-note + .tiers-note { margin-top: var(--space-1); }
 
 /* ===== Process ===== */
-.process { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
-
-.process-step { border-top: 2px solid var(--navy-text); padding-top: var(--space-2); }
-
-.process-num {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 1.6rem;
-  color: var(--navy-text);
-  margin-bottom: var(--space-1);
+.process {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px;
+  margin-top: var(--space-5);
+  list-style: none;
+  padding: 0;
+}
+/* the line that joins the four steps, from the first circle to the last */
+.process::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: 23px;
+  right: calc((100% - 108px) / 4 - 23px);
+  height: 2px;
+  background: linear-gradient(90deg, var(--navy-text), var(--gold));
+  opacity: 0.35;
 }
 
-.process-step h3 { font-size: 1.05rem; margin-bottom: var(--space-1); }
-.process-step p { font-size: 0.92rem; color: var(--muted); }
+.process-step { position: relative; }
+
+.process-num {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  box-shadow: 0 0 0 8px var(--bg);
+  margin-bottom: 24px;
+}
+.process-step:last-child .process-num { background: var(--gold); color: var(--navy); }
+
+.process-step h3 { font-size: 1.25rem; line-height: 1.3; margin-bottom: 8px; text-wrap: balance; }
+.process-step .process-key { color: var(--ink); font-weight: 600; font-size: 0.96rem; line-height: 1.5; margin-bottom: 10px; }
+.process-step p { font-size: 0.96rem; line-height: 1.65; color: var(--muted); }
 
 /* ===== Audit ===== */
 .section-audit { background: var(--navy); color: #fff; }
@@ -846,6 +875,7 @@ p, li { text-wrap: pretty; }
   .audit-visual { max-width: 320px; margin: 0 auto; }
 
   .tiers, .process, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .process::before { display: none; }
   .stack-flow { flex-direction: column; }
   .stack-connector { display: none; }
   .contact-grid { grid-template-columns: 1fr; }
@@ -1199,3 +1229,4 @@ p, li { text-wrap: pretty; }
   line-height: 1.5;
   text-align: center;
 }
+.nowrap { white-space: nowrap; }
