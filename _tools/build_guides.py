@@ -182,7 +182,7 @@ def author_box():
           <img src="/assets/ali-founder.jpg" alt="Ali, founder of Ledgize" width="400" height="400" loading="lazy" class="guide-author-photo" />
           <div>
             <p class="guide-author-name">Written by Ali</p>
-            <p class="guide-author-role">Founder of Ledgize. A2X-certified bookkeeper and QuickBooks Online ProAdvisor, working only with Shopify, Amazon and eBay sellers.</p>
+            <p class="guide-author-role">Founder of Ledgize. A2X-certified bookkeeper and QuickBooks Online ProAdvisor, working only with e-commerce sellers on Shopify and the major marketplaces.</p>
             <p class="about-linkedin"><a href="{LINKEDIN}" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></p>
           </div>
         </aside>"""
@@ -269,7 +269,7 @@ def build_index(guides, parts):
     header, footer, css_version, js, analytics = parts
     url = f"{SITE}/guides/"
     title = "Guides: Ledgize"
-    desc = "Plain-English guides for Shopify, Amazon and eBay sellers: what goes wrong in the books, why it happens, and what fixed looks like."
+    desc = "Plain-English guides for sellers on Shopify, Amazon, eBay, Walmart and TikTok Shop: what goes wrong in the books, why it happens, and what fixed looks like."
     cards = "\n          ".join(card(g) for g in guides) or '<p class="guides-empty">The first guides are on their way.</p>'
     page = head(title, desc, url, css_version, "website")
     page += f"""  {header}
@@ -281,7 +281,7 @@ def build_index(guides, parts):
           <span class="kicker-label">Guides</span>
         </div>
         <h1 class="section-title center">Plain-English fixes for the money problems sellers run into.</h1>
-        <p class="section-lead center">Short guides for Shopify, Amazon and eBay sellers: what goes wrong in the books, why it happens, and what fixed looks like. Free to read, written by Ali, founder of Ledgize.</p>
+        <p class="section-lead center">Short guides for sellers on Shopify, Amazon, eBay, Walmart and TikTok Shop: what goes wrong in the books, why it happens, and what fixed looks like. Free to read, written by Ali, founder of Ledgize.</p>
         <div class="guides-grid guides-grid-index">
           {cards}
         </div>
@@ -313,7 +313,7 @@ def build_feed(guides):
   <channel>
     <title>Ledgize Guides</title>
     <link>{SITE}/guides/</link>
-    <description>Plain-English guides for Shopify, Amazon and eBay sellers.</description>
+    <description>Plain-English guides for sellers on Shopify, Amazon, eBay, Walmart and TikTok Shop.</description>
 {chr(10).join(items)}
   </channel>
 </rss>
