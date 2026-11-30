@@ -168,11 +168,12 @@ def tail(footer, js, analytics):
 def cta_box():
     return f"""<aside class="guide-cta">
           <p class="guide-cta-title">Not sure what your own books are hiding?</p>
-          <p>The Free Books Health Check is a 30-minute call and a read-only review of your books. Within three business days of access, you get a one-page summary of what we found. No cost and no obligation.</p>
+          <p>The Free Books Health Check is a 30-minute call and a read-only review of your books. Within three business days of access, you get a one-page summary of what we found.</p>
           <div class="guide-cta-actions">
-            <a href="{BOOKING}" target="_blank" rel="noopener noreferrer" class="btn btn-on-navy">Book Your Free Books Health Check</a>
+            <a href="{BOOKING}" target="_blank" rel="noopener noreferrer" class="btn btn-on-navy">Book your Free Books Health Check</a>
             <a href="/#sample" class="guide-cta-link">See a sample monthly package</a>
           </div>
+          <p class="cta-note">Starts with a <span class="nowrap">30-minute</span> call &middot; No cost, no obligation</p>
         </aside>"""
 
 

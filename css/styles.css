@@ -776,17 +776,38 @@ p, li { text-wrap: pretty; }
   align-items: center;
 }
 
-.audit-trust {
-  list-style: none;
-  padding: 24px 0 0;
-  margin: 28px 0 34px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.audit-trust li { font-size: 0.94rem; line-height: 1.6; color: rgba(255, 255, 255, 0.74); }
-.audit-trust strong { color: var(--gold); font-weight: 600; margin-right: 2px; }
+/* Health Check: steps, checks, trust */
+.audit-steps { list-style: none; padding: 0; margin: 28px 0 32px; display: flex; flex-direction: column; gap: 16px; }
+.audit-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; }
+.audit-step-num { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-serif); font-weight: 700; font-size: 0.95rem; color: var(--navy); background: var(--gold); }
+.audit-steps strong { display: block; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.audit-steps span:not(.audit-step-num):not(.nowrap) { display: block; color: rgba(255, 255, 255, 0.72); font-size: 0.94rem; line-height: 1.5; }
+
+.audit-checks { margin-top: 72px; padding-top: 48px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.audit-checks-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.audit-checks-lead { color: rgba(255, 255, 255, 0.8); font-size: 1.02rem; line-height: 1.6; max-width: 640px; margin-bottom: 28px; }
+.audit-check-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.audit-check-grid li { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 22px 20px; }
+.audit-check-num { display: block; font-size: 0.78rem; font-weight: 700; color: var(--gold); margin-bottom: 10px; letter-spacing: 0.04em; }
+.audit-check-grid strong { display: block; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.35; margin-bottom: 8px; }
+.audit-check-grid p { color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; line-height: 1.55; }
+
+.audit-trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
+.audit-trust p { font-size: 0.92rem; line-height: 1.6; color: rgba(255, 255, 255, 0.72); }
+.audit-trust strong { display: block; color: var(--gold); font-weight: 600; margin-bottom: 2px; }
+.audit-scope { margin-top: 24px; font-size: 0.84rem; color: rgba(255, 255, 255, 0.55); }
+
+.rag { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: 0; }
+.rag-g { background: #2E7D46; } .rag-y { background: #C9A24B; } .rag-r { background: #B4473A; }
+.summary-items small .rag:last-of-type { margin-right: 8px; }
+
+/* Note under booking buttons */
+.cta-note { margin-top: 12px; font-size: 0.85rem; color: var(--muted); }
+.section-audit .cta-note, .section-contact-navy .cta-note, .guide-cta .cta-note { color: rgba(255, 255, 255, 0.62); }
+.contact-actions + .cta-note { text-align: center; margin: -20px 0 var(--space-4); }
+.cta-note-center { text-align: center; margin: 24px auto 0; }
+.cleanup-copy .cta-note { margin-top: 10px; }
+.guide-cta .cta-note { margin: 12px 0 0; }
 
 /* Health Check summary card. The audit section is navy in both themes,
    so the card keeps fixed "paper" colors rather than theme tokens. */
@@ -905,6 +926,8 @@ p, li { text-wrap: pretty; }
   .hero-inner, .audit-inner { grid-template-columns: 1fr; }
   .hero-visual { max-width: 420px; width: 100%; margin: 0 auto; }
   .audit-visual { max-width: 440px; width: 100%; margin: 0 auto; }
+  .audit-check-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .audit-trust { grid-template-columns: 1fr; gap: 16px; }
   .summary-card { margin: 0 auto; }
 
   .tiers, .process, .grid-3 { grid-template-columns: repeat(2, 1fr); }
@@ -945,6 +968,7 @@ p, li { text-wrap: pretty; }
   .btn { white-space: normal; text-align: center; }
   .problem-row { grid-template-columns: 1fr; gap: 12px; padding: 24px 20px; }
   .problem-row h3 { margin-top: 0; }
+  .audit-check-grid { grid-template-columns: 1fr; }
 }
 
 /* ===== Print ===== */
