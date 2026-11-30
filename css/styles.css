@@ -1159,3 +1159,43 @@ p, li { text-wrap: pretty; }
 }
 .tiers-info-grid-2 { grid-template-columns: repeat(2, 1fr); max-width: 860px; margin: 0 auto; }
 @media (max-width: 980px) { .tiers-info-grid-2 { grid-template-columns: 1fr; } }
+
+/* ===== Pricing polish (round 2) ===== */
+.tiers-highlight {
+  max-width: 760px;
+  margin: 0 auto var(--space-5);
+  padding: 16px 22px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+}
+.tiers-highlight-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+.tiers-highlight p { color: var(--body); font-size: 0.95rem; line-height: 1.6; }
+
+.tier-card { border-radius: 14px; box-shadow: 0 1px 2px rgba(23, 27, 36, 0.04), 0 12px 32px rgba(23, 27, 36, 0.06); }
+.tier-featured { box-shadow: 0 2px 4px rgba(23, 27, 36, 0.08), 0 18px 40px rgba(31, 56, 100, 0.22); }
+.tier-list li.tier-outcome { margin-top: auto; }
+
+.tier-soon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+}
