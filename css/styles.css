@@ -450,8 +450,9 @@ p, li { text-wrap: pretty; }
 
 .problem-row {
   display: grid;
-  grid-template-columns: 90px 1fr;
+  grid-template-columns: 90px minmax(0, 1fr) 280px;
   gap: var(--space-4);
+  align-items: start;
   padding: var(--space-4) 0;
   border-bottom: 1px solid var(--line);
 }
@@ -460,8 +461,30 @@ p, li { text-wrap: pretty; }
   font-family: var(--font-serif);
   font-size: 2.1rem;
   font-weight: 600;
-  color: #C3CBDC;
+  line-height: 1.1;
+  color: #97A3BC;
 }
+@media (prefers-color-scheme: dark) { .problem-num { color: #56627E; } }
+
+.problem-proof {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+.problem-proof-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  margin-bottom: 6px;
+}
+.problem-row .problem-proof p { color: var(--ink); font-size: 0.92rem; line-height: 1.5; margin: 0 0 8px; max-width: none; }
+.problem-proof a { font-size: 0.88rem; font-weight: 600; color: var(--navy-text); text-decoration: none; }
+.problem-proof a:hover { text-decoration: underline; }
 
 .problem-row h3 { font-size: 1.15rem; margin-bottom: var(--space-1); }
 .problem-row p { color: var(--muted); font-size: 0.98rem; max-width: 640px; }
@@ -807,7 +830,8 @@ p, li { text-wrap: pretty; }
   .stack-flow { flex-direction: column; }
   .stack-connector { display: none; }
   .contact-grid { grid-template-columns: 1fr; }
-  .problem-row { grid-template-columns: 60px 1fr; }
+  .problem-row { grid-template-columns: 60px minmax(0, 1fr); }
+  .problem-proof { grid-column: 2; max-width: 520px; }
 }
 
 @media (max-width: 760px) {
@@ -839,6 +863,7 @@ p, li { text-wrap: pretty; }
   .hero-actions .btn { width: 100%; }
   .btn { white-space: normal; text-align: center; }
   .problem-row { grid-template-columns: 1fr; gap: var(--space-1); }
+  .problem-proof { grid-column: 1; margin-top: var(--space-1); }
 }
 
 /* ===== Print ===== */
