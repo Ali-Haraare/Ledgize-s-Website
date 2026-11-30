@@ -1,6 +1,6 @@
 # Ledgize Website
 
-Single-page marketing site for Ledgize, a firm helping Shopify, Amazon and eBay
+Single-page marketing site for Ledgize, a firm helping Shopify, Amazon, eBay, Walmart and TikTok Shop
 sellers get clear, current visibility into true profit margins, with plain-English
 monthly reporting.
 
@@ -55,7 +55,7 @@ The privacy policy's Analytics section describes it; update that section if the 
   (see below). Each client's exact rate is set out in writing in their Health Check summary.
 - Scale is not yet an active offering (opening in spring 2027). Its card shows an "Opening in spring 2027"
   label and a disabled button instead of a live CTA.
-- The site serves Shopify, Amazon and eBay sellers; Xero support is paused.
+- The site serves Shopify, Amazon, eBay, Walmart and TikTok Shop sellers; Xero support is paused.
 - The About section names the founder, Ali, and links to his LinkedIn profile. There is no
   founder photo yet.
 - `terms.html` names the registered business (Ledgize E-Commerce Financial Systems, a Kenyan
