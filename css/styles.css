@@ -1300,3 +1300,7 @@ p, li { text-wrap: pretty; }
 .tier-featured .tier-facts dd { color: #fff; }
 
 .tier-card > .tier-outcome { margin: 0 0 22px; padding: 0; border: 0; font-size: 0.94rem; line-height: 1.55; }
+
+/* Tier names: a touch larger, with a short gold accent */
+.tier-card .tier-name { font-size: 2rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 12px; }
+.tier-card .tier-name::after { content: ""; display: block; width: 28px; height: 2px; margin-top: 10px; background: var(--gold); border-radius: 2px; }
