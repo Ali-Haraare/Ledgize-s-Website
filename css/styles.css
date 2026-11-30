@@ -495,7 +495,7 @@ p, li { text-wrap: pretty; }
 .stack-flow {
   display: flex;
   align-items: stretch;
-  gap: var(--space-3);
+  gap: 14px;
   margin-bottom: var(--space-3);
 }
 
@@ -514,45 +514,62 @@ p, li { text-wrap: pretty; }
   flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: var(--space-4) var(--space-3);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(23, 27, 36, 0.04), 0 12px 32px rgba(23, 27, 36, 0.06);
+  padding: 32px 30px 30px;
 }
 
 .stack-step-num {
-  width: 30px;
-  height: 30px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: var(--navy);
   color: #fff;
   font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 0.9rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: var(--space-2);
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
 }
 
 .stack-card strong {
   display: block;
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
   font-weight: 600;
   color: var(--ink);
-  margin-bottom: var(--space-1);
+  margin-bottom: 10px;
+  text-wrap: balance;
 }
-.stack-card p { color: var(--muted); font-size: 0.94rem; margin-bottom: var(--space-2); }
-.stack-card .stack-pain { font-style: italic; font-size: 0.92rem; margin-bottom: 6px; }
-@media (min-width: 981px) {
-  /* Reserve two lines so the headlines line up across the three cards */
-  .stack-card .stack-pain { min-height: 3.2em; }
+.stack-card p { color: var(--muted); font-size: 0.98rem; line-height: 1.65; }
+.stack-card .stack-outcome {
+  margin-top: auto;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.5;
 }
+.stack-card p + .stack-outcome { margin-top: auto; }
+.stack-card > p:not(.stack-outcome) { margin-bottom: 22px; }
 
 .stack-connector {
   align-self: center;
-  color: var(--line);
-  font-size: 1.3rem;
-  padding-top: 40px;
+  flex: none;
+}
+.stack-connector span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid rgba(201, 162, 75, 0.55);
+  color: var(--gold-text);
+  font-size: 1rem;
+  line-height: 1;
 }
 
 .grid { display: grid; gap: var(--space-3); }
