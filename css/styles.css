@@ -1410,3 +1410,9 @@ p, li { text-wrap: pretty; }
 }
 .stack-scope a, .faq-item p a { color: var(--navy-text); border-bottom: 1px solid var(--gold); }
 .stack-scope a:hover, .faq-item p a:hover { border-bottom-color: var(--navy-text); }
+
+/* Channels covered, under the hero buttons */
+.hero-channels { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+.hero-channels-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.hero-channels-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.hero-channels-list li { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 0.84rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
