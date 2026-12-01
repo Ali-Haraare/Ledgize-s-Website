@@ -66,3 +66,5 @@ The privacy policy's Analytics section describes it; update that section if the 
 ## Guides
 
 Guide articles live in `_guides/`, one HTML file each, with a short header (title, description, category, date, draft) between `---` lines. Run `python3 _tools/build_guides.py` to rebuild `guides/`, the RSS feed and the guide entries in `sitemap.xml`. Add `--drafts` to include drafts in a local preview. Folders starting with `_` are not published.
+
+Channel pages (Walmart, TikTok Shop) live in `_channels/`, with a header of title, h1, description, channel and updated. Run `python3 _tools/build_channels.py` after the guides build to rebuild `channels/` and the channel entries in `sitemap.xml`.

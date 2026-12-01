@@ -1394,3 +1394,19 @@ p, li { text-wrap: pretty; }
 .contact-grid-single { max-width: 520px; }
 .section-contact-navy .contact-direct { border-radius: 12px; padding: 18px 24px; }
 .section-contact-navy .contact-direct p { margin-bottom: 0; }
+
+/* ===== Channel pages ===== */
+.channel-table td:nth-child(3), .channel-table th:nth-child(3) { text-align: left; padding-left: 18px; color: var(--muted); font-size: 0.9rem; }
+.channel-table td:nth-child(3) { vertical-align: middle; }
+.channel-table .guide-total td:nth-child(3) { font-weight: 400; color: var(--muted); }
+.channel-limits { margin-top: var(--space-3); padding: 14px 18px; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 10px; font-size: 0.95rem; }
+@media (max-width: 640px) {
+  .channel-table thead th:nth-child(3) { display: none; }
+  .channel-table tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--line); }
+  .channel-table td { border-bottom: 0; }
+  .channel-table td:nth-child(3) { grid-column: 1 / -1; padding: 0 0 9px; font-size: 0.84rem; }
+  .channel-table td:nth-child(3)::before { content: "\2192\00a0"; color: var(--gold-text); }
+  .channel-table thead tr { display: grid; grid-template-columns: 1fr auto; }
+}
+.stack-scope a, .faq-item p a { color: var(--navy-text); border-bottom: 1px solid var(--gold); }
+.stack-scope a:hover, .faq-item p a:hover { border-bottom-color: var(--navy-text); }

@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Build the channel pages of ledgize.com (Walmart, TikTok Shop, ...).
+
+Each page is one file in _channels/ : a short header between two "---" lines,
+then the body as HTML. Output goes to channels/<slug>.html and the sitemap,
+between the "channels" markers. The page shell (header, footer, head) is
+shared with the guides, so both stay in step with the homepage.
+
+Usage, from the repository root:
+  python3 _tools/build_channels.py
+
+Header fields: title, h1, description, channel, updated (YYYY-MM-DD)
+"""
+
+import datetime as dt
+import html
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_guides as bg  # noqa: E402
+
+SRC = os.path.join(bg.ROOT, "_channels")
+OUT = os.path.join(bg.ROOT, "channels")
+
+
+def parse(path):
+    text = open(path, encoding="utf-8").read()
+    m = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S)
+    if not m:
+        sys.exit(f"{path}: missing the header between --- lines")
+    meta = {}
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            meta[k.strip()] = v.strip()
+    for field in ("title", "h1", "description", "channel", "updated"):
+        if not meta.get(field):
+            sys.exit(f"{path}: missing '{field}'")
+    meta["slug"] = os.path.splitext(os.path.basename(path))[0]
+    meta["updated"] = dt.date.fromisoformat(meta["updated"])
+    meta["body"] = m.group(2).strip()
+    if "—" in meta["body"]:
+        sys.exit(f"{path}: contains an em dash")
+    return meta
+
+
+def build(c, parts):
+    header, footer, css_version, js, analytics = parts
+    header = header.replace(' aria-current="page"', "")
+    url = f"{bg.SITE}/channels/{c['slug']}.html"
+    crumbs = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{bg.SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": c["title"], "item": url},
+        ],
+    }
+    import json
+    extra = f'\n  <script type="application/ld+json">\n  {json.dumps(crumbs)}\n  </script>'
+    body = bg.absolute_links(c["body"])
+    return bg.head(f"{c['title']}: Ledgize", c["description"], url, css_version, "website", extra) + f"""  {header}
+
+  <main id="main-content" tabindex="-1">
+    <article class="guide channel-page">
+      <div class="container guide-inner">
+        <nav class="guide-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> {html.escape(c['channel'])}</nav>
+        <h1 class="guide-title">{html.escape(c['h1'])}</h1>
+        <p class="guide-dek">{html.escape(c['description'])}</p>
+        <p class="guide-meta"><img src="/assets/ali-founder.jpg" alt="" width="400" height="400" class="guide-meta-photo" /> By Ali &#183; Updated {bg.nice_date(c['updated'])}</p>
+        <div class="guide-body">
+          {body}
+        </div>
+        <p class="guide-disclaimer">This page is general information, not tax, legal or accounting advice for your business. For anything about sales tax or filing, check with your CPA.</p>
+        {bg.author_box()}
+        {bg.cta_box()}
+      </div>
+    </article>
+  </main>
+""" + bg.tail(footer, js, analytics)
+
+
+def update_sitemap(pages):
+    path = os.path.join(bg.ROOT, "sitemap.xml")
+    s = open(path, encoding="utf-8").read()
+    start, end = "  <!-- channels:start -->", "  <!-- channels:end -->"
+    if start not in s:
+        s = s.replace("</urlset>", f"{start}\n{end}\n</urlset>")
+    entries = [f"""  <url>
+    <loc>{bg.SITE}/channels/{c['slug']}.html</loc>
+    <lastmod>{c['updated'].isoformat()}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>""" for c in pages]
+    inner = "\n".join(entries)
+    s = re.sub(re.escape(start) + r".*?" + re.escape(end), start + ("\n" + inner if inner else "") + "\n" + end, s, flags=re.S)
+    open(path, "w", encoding="utf-8").write(s)
+
+
+def main():
+    parts = bg.site_parts()
+    pages = [parse(os.path.join(SRC, f)) for f in sorted(os.listdir(SRC)) if f.endswith(".html")]
+    os.makedirs(OUT, exist_ok=True)
+    for f in os.listdir(OUT):
+        if f.endswith(".html"):
+            os.remove(os.path.join(OUT, f))
+    for c in pages:
+        with open(os.path.join(OUT, f"{c['slug']}.html"), "w", encoding="utf-8") as f:
+            f.write(build(c, parts))
+    update_sitemap(pages)
+    print(f"Built {len(pages)} channel page(s).")
+
+
+if __name__ == "__main__":
+    main()
