@@ -174,6 +174,7 @@ def cta_box():
             <a href="/#sample" class="guide-cta-link">See a sample monthly package</a>
           </div>
           <p class="cta-note">Starts with a <span class="nowrap">30-minute</span> call &middot; No cost, no obligation</p>
+          <p class="guide-cta-alt">Not ready for a call? <a href="/books-check.html">Take the 10-minute books check</a> and get written feedback by email.</p>
         </aside>"""
 
 
