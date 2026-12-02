@@ -1457,3 +1457,9 @@ p, li { text-wrap: pretty; }
 }
 .check-send > legend { float: left; width: 100%; margin-bottom: 16px; }
 .check-send > legend + * { clear: both; }
+.check-about { margin-bottom: 24px; }
+.check-about-grid { display: grid; gap: 14px; margin-bottom: 18px; }
+.check-about-q .check-chans { margin-bottom: 0; }
+.check-note textarea { width: 100%; padding: 11px 12px; font: inherit; font-size: 0.98rem; line-height: 1.5; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+.check-note textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+.check-hint { margin-top: 6px; font-size: 0.82rem; color: var(--muted); }

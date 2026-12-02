@@ -45,7 +45,7 @@ GROUPS = [
          "Compare product cost in your profit and loss with your supplier payments for the same month. If they match, cost follows purchases."),
         ("Profit by channel",
          "Can you see profit for each sales channel separately, not just for the whole business?",
-         "Check whether QuickBooks can run a profit and loss by channel. If not, you only have the total."),
+         "Check whether QuickBooks can run a profit and loss by channel. If not, you only have the total.", True),
     ]),
     ("Your balance sheet", [
         ("Holding accounts near zero",
@@ -53,16 +53,29 @@ GROUPS = [
          "Open your balance sheet and find those three accounts."),
         ("Clearing accounts return to zero",
          "Do your platform clearing accounts (Amazon, PayPal, Walmart, TikTok Shop) come back close to zero after each payout?",
-         "Open each clearing account on your balance sheet and compare this month's balance with last month's."),
+         "Open each clearing account on your balance sheet and compare this month's balance with last month's.", True),
         ("Inventory value moves",
          "Does the inventory value on your balance sheet change from month to month?",
-         "Look at the inventory line on your last three balance sheets."),
+         "Look at the inventory line on your last three balance sheets.", True),
     ]),
     ("Your reconciliations", [
         ("Reconciled in the last two months",
          "Has every bank and card account been reconciled within the last two months?",
          "In QuickBooks, open Reconcile and check the last reconciled date for each account."),
     ]),
+    ("Your cash and timing", [
+        ("Cash gap explained",
+         "Could you explain why last month's cash changed by a different amount than your profit?",
+         "Compare last month's profit with the change in your bank balance. Can you name what makes up the difference?"),
+        ("Books finished within 15 days",
+         "Were last month's books finished within 15 days of month end?",
+         "What's the most recent month you have a finished profit and loss for?"),
+    ]),
+]
+ABOUT = [
+    ("Accounting software", ["QuickBooks Online", "Xero", "Spreadsheets", "Other"]),
+    ("Who keeps the books", ["Me", "A bookkeeper", "An accountant", "Nobody yet"]),
+    ("Monthly sales", ["Under $70k", "$70k to $500k", "Over $500k"]),
 ]
 CHANNELS = ["Shopify", "Amazon", "eBay", "Walmart", "TikTok Shop", "Other"]
 
@@ -72,18 +85,26 @@ def form():
     out = []
     for gi, (gname, qs) in enumerate(GROUPS):
         out.append(f'<fieldset class="check-group"><legend class="check-group-title">{html.escape(gname)}</legend>')
-        for short, q, how in qs:
+        for item in qs:
+            short, q, how = item[:3]
+            na = len(item) > 3 and item[3]
             n += 1
             field = f"Q{n:02d} {short}"
+            choices = ("Yes", "No", "Not sure") + (("Doesn't apply",) if na else ())
             opts = "".join(
                 f'<label class="check-opt"><input type="radio" name="{html.escape(field)}" value="{v}"{" required" if v == "Yes" else ""} /><span>{v}</span></label>'
-                for v in ("Yes", "No", "Not sure"))
+                for v in choices)
             out.append(f'''<div class="check-q" role="radiogroup" aria-labelledby="q{n}">
               <p class="check-q-text" id="q{n}"><span class="check-q-num">{n}</span>{html.escape(q)}</p>
               <p class="check-q-how"><strong>How to check:</strong> {html.escape(how)}</p>
               <div class="check-opts">{opts}</div>
             </div>''')
         out.append("</fieldset>")
+    about = "".join(
+        f'<div class="check-about-q" role="radiogroup" aria-label="{html.escape(label)}"><p class="check-label">{html.escape(label)} <em>(optional)</em></p><div class="check-chans">'
+        + "".join(f'<label class="check-chan"><input type="radio" name="{html.escape(label)}" value="{html.escape(o)}" /><span>{html.escape(o)}</span></label>' for o in opts)
+        + "</div></div>"
+        for label, opts in ABOUT)
     chans = "".join(f'<label class="check-chan"><input type="checkbox" name="Channels" value="{c}" /><span>{c}</span></label>' for c in CHANNELS)
     key = WEB3FORMS_KEY or "WEB3FORMS_KEY_NOT_SET"
     return f'''<form class="check-form" action="https://api.web3forms.com/submit" method="POST">
@@ -93,6 +114,13 @@ def form():
             <input type="hidden" name="redirect" value="{bg.SITE}/books-check-thanks.html" />
             <input type="checkbox" name="botcheck" class="check-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
             {"".join(out)}
+            <fieldset class="check-group check-send check-about"><legend class="check-group-title">About your business</legend>
+              <div class="check-about-grid">{about}</div>
+              <label class="check-field check-note"><span>Anything you'd like us to look at? <em>(optional)</em></span>
+                <textarea name="Note" rows="3" maxlength="500" placeholder="e.g. My Amazon payouts never match my sales."></textarea>
+              </label>
+              <p class="check-hint">Please don't include passwords or account numbers.</p>
+            </fieldset>
             <fieldset class="check-group check-send"><legend class="check-group-title">Where should we send your feedback?</legend>
               <div class="check-fields">
                 <label class="check-field"><span>Email</span><input type="email" name="email" required autocomplete="email" /></label>
@@ -135,7 +163,7 @@ def main():
     with open(os.path.join(bg.ROOT, "books-check.html"), "w", encoding="utf-8") as f:
         f.write(page("The 10-minute books check: Ledgize",
                      "The 10-minute books check.",
-                     "Ten questions that show whether your e-commerce books can be trusted, with written feedback on your answers by email.",
+                     "Twelve questions that show whether your e-commerce books can be trusted, with written feedback on your answers by email.",
                      body, "books-check", parts))
     thanks = f'''<div class="check-thanks">
           <p>Ali will read your answers and email your feedback within 1 business day. If it hasn't arrived by then, check your spam folder, or write to <a class="inline-link" href="mailto:ali@ledgize.com">ali@ledgize.com</a>.</p>
