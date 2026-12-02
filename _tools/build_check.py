@@ -122,14 +122,17 @@ def form():
               <p class="check-hint">Please don't include passwords or account numbers.</p>
             </fieldset>
             <fieldset class="check-group check-send"><legend class="check-group-title">Where should we send your feedback?</legend>
+              <div class="check-why">
+                <p class="check-why-title">Why we ask for your email</p>
+                <p>Your feedback isn't generated on this page. Ali reads your answers and writes it himself, so it needs somewhere to go. You'll get one email within 1 business day, and we won't use your address for anything else unless you tick the box below.</p>
+              </div>
               <div class="check-fields">
-                <label class="check-field"><span>Email</span><input type="email" name="email" required autocomplete="email" /></label>
+                <label class="check-field"><span>Email for your feedback</span><input type="email" name="email" required autocomplete="email" /></label>
                 <label class="check-field"><span>First name <em>(optional)</em></span><input type="text" name="name" autocomplete="given-name" /></label>
               </div>
               <p class="check-label">Where do you sell? <em>(optional)</em></p>
               <div class="check-chans">{chans}</div>
               <label class="check-optin"><input type="checkbox" name="Also send new guides" value="Yes" /><span>Also send me new guides by email. About one every 10 days; unsubscribe anytime.</span></label>
-              <p class="check-promise">We'll email you written feedback on your answers within 1 business day. Your email is used only to send it, unless you tick the box above.</p>
               <button type="submit" class="btn btn-primary btn-lg">Send my answers</button>
               <p class="check-limit">Your feedback is based on your answers only. It isn't a review of your books.</p>
             </fieldset>
