@@ -1470,3 +1470,5 @@ p, li { text-wrap: pretty; }
 
 /* ---- Scale "From" price (Dec 4) ---- */
 .tier-from { font-size: 0.92rem; font-weight: 500; color: var(--muted); margin-right: 2px; }
+/* ---- FAQ: two groups per column (Dec 4) ---- */
+.faq-col .faq-item + .faq-group { margin-top: 22px; }
