@@ -22,7 +22,7 @@ import build_guides as bg  # noqa: E402
 # Web3Forms access key for ali@ledgize.com. It is public by design: it can only
 # send submissions to that inbox. Leave empty to build a preview.
 WEB3FORMS_KEY = "a8de0e47-0b96-4236-a67b-c7225e28f6ca"
-UPDATED = "2026-12-01"
+UPDATED = "2026-12-04"
 
 GROUPS = [
     ("Your sales against your platforms", [
@@ -75,7 +75,7 @@ GROUPS = [
 ABOUT = [
     ("Accounting software", ["QuickBooks Online", "Xero", "Spreadsheets", "Other"]),
     ("Who keeps the books", ["Me", "A bookkeeper", "An accountant", "Nobody yet"]),
-    ("Monthly sales", ["Under $70k", "$70k to $500k", "Over $500k"]),
+    ("Monthly sales", ["Under $70k", "$70k to $800k", "Over $800k"]),
 ]
 CHANNELS = ["Shopify", "Amazon", "eBay", "Walmart", "TikTok Shop", "Other"]
 

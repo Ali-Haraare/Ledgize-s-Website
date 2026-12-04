@@ -1467,3 +1467,8 @@ p, li { text-wrap: pretty; }
 .check-why-title { font-size: 0.92rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
 .check-why p:not(.check-why-title) { font-size: 0.92rem; line-height: 1.6; color: var(--body); }
 .check-optin { margin-bottom: 20px; }
+
+/* ---- Scale "From" price (Dec 4) ---- */
+.tier-from { font-size: 0.92rem; font-weight: 500; color: var(--muted); margin-right: 2px; }
+/* ---- FAQ: two groups per column (Dec 4) ---- */
+.faq-col .faq-item + .faq-group { margin-top: 22px; }
