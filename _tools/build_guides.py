@@ -238,7 +238,7 @@ def build_post(g, others, parts):
           </div>
         </div>
       </section>"""
-    page = head(f"{g['title']}: Ledgize Guides", g["description"], url, css_version, "article", schema)
+    page = head(f"{g['title'].rstrip('.')}: Ledgize Guides", g["description"], url, css_version, "article", schema)
     page += f"""  {header}
 
   <main id="main-content" tabindex="-1">
