@@ -132,11 +132,11 @@ def head(title, description, url, css_version, og_type, extra=""):
   <meta property="og:title" content="{t}" />
   <meta property="og:description" content="{d}" />
   <meta property="og:url" content="{url}" />
-  <meta property="og:image" content="{SITE}/assets/og-image.png?v=4" />
+  <meta property="og:image" content="{SITE}/assets/og-image.png?v=5" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{t}" />
   <meta name="twitter:description" content="{d}" />
-  <meta name="twitter:image" content="{SITE}/assets/og-image.png?v=4" />
+  <meta name="twitter:image" content="{SITE}/assets/og-image.png?v=5" />
   <link rel="alternate" type="application/rss+xml" title="Ledgize Guides" href="/guides/feed.xml" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
@@ -216,7 +216,7 @@ def build_post(g, others, parts):
     "datePublished": "{g['date'].isoformat()}",
     "dateModified": "{g['updated'].isoformat()}",
     "mainEntityOfPage": "{url}",
-    "image": "{SITE}/assets/og-image.png?v=4",
+    "image": "{SITE}/assets/og-image.png?v=5",
     "author": {{ "@type": "Person", "name": "Ali", "url": "{LINKEDIN}" }},
     "publisher": {{ "@type": "Organization", "name": "Ledgize", "logo": {{ "@type": "ImageObject", "url": "{SITE}/assets/ledgize-logo-full-1200.png" }} }}
   }}
