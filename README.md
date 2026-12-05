@@ -1,8 +1,8 @@
 # Ledgize Website
 
 Single-page marketing site for Ledgize, a firm helping Shopify, Amazon, eBay, Walmart and TikTok Shop
-sellers get clear, current visibility into true profit margins, with plain-English
-monthly reporting.
+sellers know which sales channels actually make them money, with real profit by
+channel every month.
 
 Static HTML/CSS/vanilla JS, no build step, no backend.
 
