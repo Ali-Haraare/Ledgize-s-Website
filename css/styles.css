@@ -831,6 +831,10 @@ p, li { text-wrap: pretty; }
 .summary-items small { display: block; margin-top: 3px; font-size: 0.82rem; line-height: 1.45; color: #5B6578; }
 .summary-items .summary-rec { background: linear-gradient(90deg, rgba(201, 162, 75, 0.12), rgba(201, 162, 75, 0)); }
 .summary-foot { display: inline-block; margin-top: 20px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5B6578; border: 1px solid #E1E5ED; border-radius: 999px; padding: 4px 12px; }
+.summary-sample { margin-top: 14px; font-size: 0.86rem; line-height: 1.5; color: #5B6578; }
+.summary-sample a { color: #1F3864; font-weight: 600; border-bottom: 1px solid #C9A24B; padding-bottom: 1px; }
+.summary-sample a:hover { border-bottom-color: #1F3864; }
+.summary-sample span { display: block; margin-top: 2px; font-size: 0.78rem; }
 
 /* ===== About ===== */
 .about-inner { max-width: 780px; }
