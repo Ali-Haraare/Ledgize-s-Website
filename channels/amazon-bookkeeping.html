@@ -25,9 +25,12 @@
   <link rel="shortcut icon" href="/favicon.ico?v=2" />
   <link rel="preload" href="/assets/fonts/source-serif4-600.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/public-sans-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/styles.css?v=60" />
+  <link rel="stylesheet" href="/css/styles.css?v=61" />
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ledgize.com/"}, {"@type": "ListItem", "position": 2, "name": "Amazon seller bookkeeping", "item": "https://www.ledgize.com/channels/amazon-bookkeeping.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why doesn't my Amazon deposit match my sales?", "acceptedAnswer": {"@type": "Answer", "text": "Because the deposit is what's left after refunds, fees, ad spend and the reserve have been taken out, and a settlement doesn't line up with a calendar month. The settlement report shows every line in between."}}, {"@type": "Question", "name": "Is the stock I send to Amazon an expense?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's still your inventory. It becomes cost of goods sold when it sells."}}, {"@type": "Question", "name": "What does the 1099-K from Amazon show?", "acceptedAnswer": {"@type": "Answer", "text": "It reports your gross sales, not what was deposited. When your books record gross sales with the fees on separate lines, the two can be tied together. Your CPA will want that."}}, {"@type": "Question", "name": "Do you work with sellers who ship their own orders?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Merchant-fulfilled orders go through the same settlements, without the FBA fees. Your own shipping costs are recorded as an expense, and your stock count covers your own shelves."}}]}
   </script>
 </head>
 <body>
@@ -301,21 +304,37 @@ c-273 -36 -307 -43 -398 -89 -48 -24 -98 -47 -112 -51 -94 -27 -254 -122 -347
         <div class="guide-body">
           <p>Amazon is the channel where the deposit in your bank tells you the least. A single settlement can hold thousands of orders, a dozen kinds of fees, refunds, ad spend, reimbursements and money Amazon is still holding back. This page walks through how Amazon pays you, how to take one settlement apart, how to treat the stock sitting in Amazon's warehouses, and what to check before you close each month.</p>
 
-<h2>How Amazon pays you</h2>
+<nav class="page-toc" aria-label="On this page">
+  <p class="page-toc-label">On this page</p>
+  <ol>
+    <li><a href="#how-amazon-pays-you">How Amazon pays you</a></li>
+    <li><a href="#the-reports-to-use">The reports to use</a></li>
+    <li><a href="#one-settlement-taken-apart">One settlement, taken apart</a></li>
+    <li><a href="#your-stock-at-amazon-is-still-your-stock">Your stock at Amazon is still your stock</a></li>
+    <li><a href="#fees-that-are-easy-to-miss">Fees that are easy to miss</a></li>
+    <li><a href="#amazon-ads">Amazon Ads</a></li>
+    <li><a href="#sales-tax-on-amazon-orders">Sales tax on Amazon orders</a></li>
+    <li><a href="#common-mistakes">Common mistakes</a></li>
+    <li><a href="#before-you-close-each-month">Before you close each month</a></li>
+    <li><a href="#questions-sellers-ask">Questions sellers ask</a></li>
+    <li><a href="#what-you-get">What you get</a></li>
+  </ol>
+</nav>
+<h2 id="how-amazon-pays-you">How Amazon pays you</h2>
 <p>Amazon pays sellers in settlements. A settlement period normally runs for 14 days. At the end of it, Amazon adds up everything that happened in your account (sales, refunds, fees, ad spend and adjustments), and sends what's left to your bank. The deposit usually takes a few business days to arrive. You can also ask Amazon to send your available balance sooner than the end of the period.</p>
-<p>Not all of the money from an order is available straight away. Amazon normally holds the money from each order until 7 days after it's delivered, and can hold it longer on some accounts. Until then it sits in a reserve and is paid out in a later settlement. Each settlement shows the amount held back this time and the amount released from last time. The difference changes the deposit without changing your sales.</p>
+<p>Not all of the money from an order is available straight away. Amazon normally holds the money from each order until 7 days after it's delivered, and can hold it longer on some accounts. Until then it sits in a reserve and is paid out in a later settlement. Each settlement shows the amount held back this time and the amount released from last time. The difference changes the deposit without changing your sales. It's one reason a profitable month can leave you <a href="/guides/profitable-but-short-on-cash.html">short on cash</a>.</p>
 <p>If your fees, refunds and ad spend are bigger than your sales in a period, the balance goes negative. Amazon then charges the card on file for the difference, so there's no deposit at all, and the charge shows up on your card statement instead.</p>
 
-<h2>The reports to use</h2>
+<h2 id="the-reports-to-use">The reports to use</h2>
 <p>Your books should be built from Amazon's reports, not from the deposits. Three are worth knowing, all in the Payments reports in Seller Central:</p>
 <ul>
   <li><strong>Settlement report.</strong> One per settlement period. It lists every line behind a single deposit, so it's what each deposit is matched against.</li>
   <li><strong>Date Range Report, Summary.</strong> Totals for any dates you choose, such as one calendar month. It's the quickest way to check a month's sales, refunds and fees against your books.</li>
   <li><strong>Date Range Report, Transaction.</strong> The same period line by line, for tracing a single order, refund or fee.</li>
 </ul>
-<p>Settlements are what's paid. Your books are kept by calendar month. A settlement that runs from the 24th to the 7th belongs partly to each month, so the sales and fees in it are split by date, and the part that hasn't been paid yet sits in an Amazon clearing account at month end.</p>
+<p>Settlements are what's paid. Your books are kept by calendar month. A settlement that runs from the 24th to the 7th belongs partly to each month, so the sales and fees in it are split by date, and the part that hasn't been paid yet sits in an Amazon clearing account at month end. There's more on this in <a href="/guides/amazon-sales-wrong-month.html">why your Amazon sales land in the wrong month</a>.</p>
 
-<h2>One settlement, taken apart</h2>
+<h2 id="one-settlement-taken-apart">One settlement, taken apart</h2>
 <div class="guide-example">
   <p class="guide-example-label">Example figures</p>
   <p>One 14-day settlement for a seller using Fulfillment by Amazon (FBA):</p>
@@ -348,7 +367,7 @@ c-273 -36 -307 -43 -398 -89 -48 -24 -98 -47 -112 -51 -94 -27 -254 -122 -347
 <p>Booked as one deposit, this settlement looks like $25,298 of sales. Booked from the report, it's $48,400 of sales and shipping, $1,200 of promotions, $2,400 of refunds, about $15,550 of Amazon fees and $3,900 of advertising. The fees alone come to almost a third of sales. And $200 of your money is still with Amazon, because more went into the reserve than came out.</p>
 <p>Every line above has its own place, so you can see each cost month by month. Fulfillment fees rising faster than sales, or storage fees creeping up after a slow quarter, are easy to spot when they're on their own lines. They're invisible when they're netted out of one deposit.</p>
 
-<h2>Your stock at Amazon is still your stock</h2>
+<h2 id="your-stock-at-amazon-is-still-your-stock">Your stock at Amazon is still your stock</h2>
 <p>With FBA, your products sit in Amazon's warehouses until they sell. They're still yours, and they're still inventory on your balance sheet. Sending a shipment to Amazon moves stock from one place to another. It isn't a cost in the month you ship it.</p>
 <ul>
   <li><strong>Buying stock isn't a cost yet.</strong> What you pay your supplier, plus the freight, duty and fees to get it to you and on to Amazon, is the landed cost of that stock. It sits in inventory until the products sell.</li>
@@ -359,8 +378,8 @@ c-273 -36 -307 -43 -398 -89 -48 -24 -98 -47 -112 -51 -94 -27 -254 -122 -347
 </ul>
 <p>Without this, the months you restock look like losses and the months you sell through stock look like windfalls. Your profit follows your purchase orders instead of your sales.</p>
 
-<h2>Fees that are easy to miss</h2>
-<p>Referral fees and FBA fulfillment fees are the big two, and most sellers know them. These smaller ones add up, and they often only show in the settlement report:</p>
+<h2 id="fees-that-are-easy-to-miss">Fees that are easy to miss</h2>
+<p>Referral fees and FBA fulfillment fees are the big two, and most sellers know them. These smaller ones add up, and they often only show in the settlement report. For how fees and refunds wear down your margin across every channel, see <a href="/guides/fees-and-refunds-eating-your-margin.html">the fees and refunds quietly eating your margin</a>.</p>
 <ul>
   <li><strong>Monthly storage fees,</strong> which rise in October to December, and the aged inventory surcharge on stock that's been at Amazon too long.</li>
   <li><strong>Inbound placement fees</strong> for how Amazon spreads your shipments across its warehouses.</li>
@@ -369,13 +388,13 @@ c-273 -36 -307 -43 -398 -89 -48 -24 -98 -47 -112 -51 -94 -27 -254 -122 -347
   <li><strong>Your Professional plan subscription,</strong> taken from your balance each month.</li>
 </ul>
 
-<h2>Amazon Ads</h2>
+<h2 id="amazon-ads">Amazon Ads</h2>
 <p>Ad spend is usually taken out of your Amazon balance, but it can also be charged to a card. Either way it's recorded once, as advertising on its own line, so you can see what Amazon sales keep after ads. The mistake to avoid is recording it twice: once from the settlement and again from the card statement. Sales after ads is the number that tells you whether Amazon is really working for you.</p>
 
-<h2>Sales tax on Amazon orders</h2>
+<h2 id="sales-tax-on-amazon-orders">Sales tax on Amazon orders</h2>
 <p>Every US state with a statewide sales tax has a marketplace facilitator law. Under those laws, Amazon calculates the tax on your Amazon orders, collects it from the customer and pays it to the state. That tax passes through your settlement in and out, so it never counts as your revenue. Whether you still need to register or file in any state is worth confirming with your CPA.</p>
 
-<h2>Common mistakes</h2>
+<h2 id="common-mistakes">Common mistakes</h2>
 <ul>
   <li><strong>Recording the deposit as sales.</strong> Sales look too low, fees vanish, and your margin by channel can't be worked out.</li>
   <li><strong>Treating stock shipped to Amazon as a cost.</strong> Profit swings with every restock.</li>
@@ -386,7 +405,7 @@ c-273 -36 -307 -43 -398 -89 -48 -24 -98 -47 -112 -51 -94 -27 -254 -122 -347
   <li><strong>Never checking reimbursements.</strong> Lost units go unnoticed and your stock figure drifts away from what Amazon actually holds.</li>
 </ul>
 
-<h2>Before you close each month</h2>
+<h2 id="before-you-close-each-month">Before you close each month</h2>
 <ol>
   <li>Every settlement deposit in the month is matched to its settlement report.</li>
   <li>Sales, refunds and fees in your books match Amazon's Date Range Report summary for the month.</li>
@@ -396,7 +415,7 @@ c-273 -36 -307 -43 -398 -89 -48 -24 -98 -47 -112 -51 -94 -27 -254 -122 -347
   <li>Any reimbursements, removals and disposals are recorded against inventory.</li>
 </ol>
 
-<h2>Questions sellers ask</h2>
+<h2 id="questions-sellers-ask">Questions sellers ask</h2>
 <h3>Why doesn't my Amazon deposit match my sales?</h3>
 <p>Because the deposit is what's left after refunds, fees, ad spend and the reserve have been taken out, and a settlement doesn't line up with a calendar month. The settlement report shows every line in between.</p>
 <h3>Is the stock I send to Amazon an expense?</h3>
@@ -406,7 +425,7 @@ c-273 -36 -307 -43 -398 -89 -48 -24 -98 -47 -112 -51 -94 -27 -254 -122 -347
 <h3>Do you work with sellers who ship their own orders?</h3>
 <p>Yes. Merchant-fulfilled orders go through the same settlements, without the FBA fees. Your own shipping costs are recorded as an expense, and your stock count covers your own shelves.</p>
 
-<h2>What you get</h2>
+<h2 id="what-you-get">What you get</h2>
 <ul>
   <li>Every Amazon settlement split into its parts through Link My Books, which is included in your fee, then matched to the deposit in your bank.</li>
   <li>Amazon's sales, fees, refunds, ads and reserve on their own lines, every month, by a fixed date.</li>
