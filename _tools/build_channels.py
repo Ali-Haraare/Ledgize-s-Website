@@ -9,7 +9,8 @@ shared with the guides, so both stay in step with the homepage.
 Usage, from the repository root:
   python3 _tools/build_channels.py
 
-Header fields: title, h1, description, channel, updated (YYYY-MM-DD)
+Header fields: title, h1, description, channel, updated (YYYY-MM-DD),
+and card (optional: the short line under the channel name on channel cards)
 
 Pages of TOC_MIN_WORDS or more get an "On this page" list, built from the
 <h2> headings and placed before the first one. A section headed
@@ -45,6 +46,7 @@ def parse(path):
     for field in ("title", "h1", "description", "channel", "updated"):
         if not meta.get(field):
             sys.exit(f"{path}: missing '{field}'")
+    bg.check_description(path, meta["description"])
     meta["slug"] = os.path.splitext(os.path.basename(path))[0]
     meta["updated"] = dt.date.fromisoformat(meta["updated"])
     meta["body"] = m.group(2).strip()
@@ -127,6 +129,7 @@ def build(c, parts):
         <div class="guide-body">
           {body}
         </div>
+        {bg.channel_row([o for o in bg.channel_pages() if o["slug"] != c["slug"]], "Sell on more than one channel?")}
         <p class="guide-disclaimer">This page is general information, not tax, legal or accounting advice for your business. For anything about sales tax or filing, check with your CPA.</p>
         {bg.author_box()}
         {bg.cta_box()}
@@ -134,6 +137,29 @@ def build(c, parts):
     </article>
   </main>
 """ + bg.tail(footer, js, analytics)
+
+
+def update_home(pages):
+    """Link each channel name on the homepage to its page, once that page exists."""
+    path = os.path.join(bg.ROOT, "index.html")
+    s = open(path, encoding="utf-8").read()
+    live = {c["channel"]: c["slug"] for c in pages}
+
+    def name(ch, nowrap_class):
+        label = f'<span class="nowrap">{ch}</span>' if " " in ch and not nowrap_class else ch
+        if ch in live:
+            cls = ' class="nowrap"' if " " in ch and nowrap_class else ""
+            return f'<a href="/channels/{live[ch]}.html"{cls}>{ch}</a>'
+        return label
+
+    items = "\n".join(f"              <li>{name(ch, False)}</li>" for ch in bg.CHANNEL_ORDER)
+    s, n1 = re.subn(r'(<ul class="hero-channels-list">\n).*?(\n\s*</ul>)', lambda m: m.group(1) + items + m.group(2), s, count=1, flags=re.S)
+    names = [name(ch, True) for ch in bg.CHANNEL_ORDER]
+    listed = ", ".join(names[:-1]) + " and " + names[-1]
+    s, n2 = re.subn(r'(<p class="stack-scope">Built for ).*?( sellers who use QuickBooks Online\.)', lambda m: m.group(1) + listed + m.group(2), s, count=1, flags=re.S)
+    if not (n1 and n2):
+        sys.exit("index.html: couldn't find the channel list or the 'Built for' line")
+    open(path, "w", encoding="utf-8").write(s)
 
 
 def update_sitemap(pages):
@@ -164,6 +190,7 @@ def main():
         with open(os.path.join(OUT, f"{c['slug']}.html"), "w", encoding="utf-8") as f:
             f.write(build(c, parts))
     update_sitemap(pages)
+    update_home(pages)
     print(f"Built {len(pages)} channel page(s).")
 
 
