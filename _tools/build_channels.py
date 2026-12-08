@@ -10,6 +10,11 @@ Usage, from the repository root:
   python3 _tools/build_channels.py
 
 Header fields: title, h1, description, channel, updated (YYYY-MM-DD)
+
+Pages of TOC_MIN_WORDS or more get an "On this page" list, built from the
+<h2> headings and placed before the first one. A section headed
+"Questions sellers ask" (<h3> question, then <p> answers) is also marked
+up as an FAQPage for search engines.
 """
 
 import datetime as dt
@@ -22,6 +27,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_guides as bg  # noqa: E402
 
 SRC = os.path.join(bg.ROOT, "_channels")
+TOC_MIN_WORDS = 1500
+FAQ_HEADING = "Questions sellers ask"
 OUT = os.path.join(bg.ROOT, "channels")
 
 
@@ -46,6 +53,53 @@ def parse(path):
     return meta
 
 
+def text_of(fragment):
+    return html.unescape(re.sub(r"<[^>]+>", " ", fragment)).split()
+
+
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", html.unescape(re.sub(r"<[^>]+>", "", text)).lower()).strip("-")
+
+
+def add_toc(body):
+    """Give every <h2> an id and, on long pages, put a contents list before the first one."""
+    heads = []
+
+    def tag(m):
+        label = m.group(1)
+        hid = slugify(label)
+        heads.append((hid, label))
+        return f'<h2 id="{hid}">{label}</h2>'
+
+    body = re.sub(r"<h2>(.*?)</h2>", tag, body)
+    if len(text_of(body)) < TOC_MIN_WORDS or len(heads) < 4:
+        return body
+    items = "\n".join(f'    <li><a href="#{hid}">{label}</a></li>' for hid, label in heads)
+    toc = f'<nav class="page-toc" aria-label="On this page">\n  <p class="page-toc-label">On this page</p>\n  <ol>\n{items}\n  </ol>\n</nav>\n'
+    i = body.find("<h2 ")
+    return body[:i] + toc + body[i:]
+
+
+def faq_schema(body):
+    m = re.search(r"<h2[^>]*>" + re.escape(FAQ_HEADING) + r"</h2>(.*?)(?=<h2|$)", body, re.S)
+    if not m:
+        return ""
+    pairs = re.findall(r"<h3>(.*?)</h3>\s*((?:<p>.*?</p>\s*)+)", m.group(1), re.S)
+    if not pairs:
+        return ""
+    import json
+    data = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": " ".join(text_of(q)),
+             "acceptedAnswer": {"@type": "Answer", "text": " ".join(text_of(a))}}
+            for q, a in pairs
+        ],
+    }
+    return f'\n  <script type="application/ld+json">\n  {json.dumps(data)}\n  </script>'
+
+
 def build(c, parts):
     header, footer, css_version, js, analytics = parts
     header = header.replace(' aria-current="page"', "")
@@ -59,8 +113,8 @@ def build(c, parts):
         ],
     }
     import json
-    extra = f'\n  <script type="application/ld+json">\n  {json.dumps(crumbs)}\n  </script>'
-    body = bg.absolute_links(c["body"])
+    body = add_toc(bg.absolute_links(c["body"]))
+    extra = f'\n  <script type="application/ld+json">\n  {json.dumps(crumbs)}\n  </script>' + faq_schema(body)
     return bg.head(f"{c['title']}: Ledgize", c["description"], url, css_version, "website", extra) + f"""  {header}
 
   <main id="main-content" tabindex="-1">

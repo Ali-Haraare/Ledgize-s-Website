@@ -52,6 +52,12 @@
   <!-- guides:end -->
   <!-- channels:start -->
   <url>
+    <loc>https://www.ledgize.com/channels/amazon-bookkeeping.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.ledgize.com/channels/tiktok-shop-bookkeeping.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
