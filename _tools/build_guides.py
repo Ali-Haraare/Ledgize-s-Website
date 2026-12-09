@@ -34,6 +34,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "_guides")
+CHANNEL_SRC = os.path.join(ROOT, "_channels")
+CHANNEL_ORDER = ["Shopify", "Amazon", "eBay", "Walmart", "TikTok Shop"]
+MAX_DESC = 155  # Google shows about this many characters under a result
 OUT = os.path.join(ROOT, "guides")
 SITE = "https://www.ledgize.com"
 BOOKING = "https://calendar.app.google/x4VN65FmpogkEirC7"
@@ -102,6 +105,9 @@ def parse(path):
             sys.exit(f"{path}: missing '{field}'")
     if meta["category"] not in CATEGORIES:
         sys.exit(f"{path}: category must be one of {CATEGORIES}")
+    check_description(path, meta["description"])
+    if meta.get("channel") and meta["channel"] not in CHANNEL_ORDER + ["all"]:
+        sys.exit(f"{path}: channel must be one of {CHANNEL_ORDER} or 'all'")
     meta["slug"] = os.path.splitext(os.path.basename(path))[0]
     meta["date"] = dt.date.fromisoformat(meta["date"])
     meta["updated"] = dt.date.fromisoformat(meta["updated"]) if meta.get("updated") else meta["date"]
@@ -110,6 +116,65 @@ def parse(path):
     words = len(re.sub(r"<[^>]+>", " ", meta["body"]).split())
     meta["minutes"] = max(1, round(words / 220))
     return meta
+
+
+def check_description(path, desc):
+    if len(desc) > MAX_DESC:
+        sys.exit(f"{path}: description is {len(desc)} characters; keep it to {MAX_DESC} or fewer")
+
+
+def channel_pages():
+    """The live channel pages, in the fixed channel order, read from _channels/ headers."""
+    pages = []
+    if not os.path.isdir(CHANNEL_SRC):
+        return pages
+    for f in sorted(os.listdir(CHANNEL_SRC)):
+        if not f.endswith(".html"):
+            continue
+        m = re.match(r"---\n(.*?)\n---\n", open(os.path.join(CHANNEL_SRC, f), encoding="utf-8").read(), re.S)
+        if not m:
+            continue
+        meta = dict(line.split(":", 1) for line in m.group(1).splitlines() if ":" in line)
+        meta = {k.strip(): v.strip() for k, v in meta.items()}
+        tagline = meta.get("h1", "").split(",", 1)[-1].strip().rstrip(".")
+        pages.append({"channel": meta.get("channel", ""), "slug": f[:-5],
+                      "tagline": meta.get("card") or (tagline[:1].upper() + tagline[1:])})
+    order = {c: i for i, c in enumerate(CHANNEL_ORDER)}
+    return sorted(pages, key=lambda c: order.get(c["channel"], 99))
+
+
+def channel_cards(pages):
+    items = "\n".join(
+        f'            <a class="channel-card" href="/channels/{c["slug"]}.html"><span class="channel-card-name">{html.escape(c["channel"])}</span><span class="channel-card-desc">{html.escape(c["tagline"])}</span></a>'
+        for c in pages)
+    return f'<div class="channel-cards">\n{items}\n          </div>'
+
+
+def channel_row(pages, label, intro=""):
+    if not pages:
+        return ""
+    intro_html = f'\n          <p class="channel-row-intro">{intro}</p>' if intro else ""
+    return f"""<nav class="channel-row" aria-label="{html.escape(label)}">
+          <p class="channel-row-label">{html.escape(label)}</p>{intro_html}
+          {channel_cards(pages)}
+        </nav>"""
+
+
+def channel_pointer(g):
+    """The box at the end of a guide that points to the full channel page(s)."""
+    ch = g.get("channel")
+    pages = channel_pages()
+    if not ch or not pages:
+        return ""
+    match = [c for c in pages if c["channel"] == ch]
+    if match:
+        c = match[0]
+        name = html.escape(c["channel"])
+        return f"""<aside class="channel-pointer">
+          <p class="channel-row-label">Bookkeeping by channel</p>
+          <p>Selling on {name}? The full <a href="/channels/{c['slug']}.html">{name} bookkeeping guide</a> covers how {name} pays you, where every line of a payout goes, and what to check each month.</p>
+        </aside>"""
+    return channel_row(pages, "Bookkeeping by channel", "Each channel pays you differently. Read the full guide for yours:")
 
 
 def nice_date(d):
@@ -253,6 +318,8 @@ def build_post(g, others, parts):
 {g['body']}
         </div>
 
+        {channel_pointer(g)}
+
         <p class="guide-disclaimer">This guide is general information, not tax, legal or accounting advice for your business. For anything about sales tax or filing, check with your CPA.</p>
 
         {author_box()}
@@ -283,6 +350,7 @@ def build_index(guides, parts):
         </div>
         <h1 class="section-title center">Plain-English fixes for the money problems sellers run into.</h1>
         <p class="section-lead center">Short guides for sellers on Shopify, Amazon, eBay, Walmart and TikTok Shop: what goes wrong in the books, why it happens, and what fixed looks like. Free to read, written by Ali, founder of Ledgize.</p>
+        {channel_row(channel_pages(), "Start with your channel")}
         <div class="guides-grid guides-grid-index">
           {cards}
         </div>
