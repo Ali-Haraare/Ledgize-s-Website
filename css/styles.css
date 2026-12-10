@@ -1504,3 +1504,4 @@ p, li { text-wrap: pretty; }
 .hero-channels-list a:hover, .hero-channels-list a:focus-visible { background: var(--bg-alt); color: var(--navy-text); }
 @media (max-width: 640px) { .channel-cards { grid-template-columns: 1fr 1fr; } }
 .hero-channels-list li { white-space: nowrap; }
+.channel-table td:nth-child(2) { white-space: nowrap; }
