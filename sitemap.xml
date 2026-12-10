@@ -21,9 +21,15 @@
   <!-- guides:start -->
   <url>
     <loc>https://www.ledgize.com/guides/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ledgize.com/guides/gift-cards-arent-sales-yet.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.ledgize.com/guides/fees-and-refunds-eating-your-margin.html</loc>
