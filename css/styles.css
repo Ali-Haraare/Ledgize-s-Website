@@ -1476,3 +1476,31 @@ p, li { text-wrap: pretty; }
 .tier-from { font-size: 0.92rem; font-weight: 500; color: var(--muted); margin-right: 2px; }
 /* ---- FAQ: two groups per column (Dec 4) ---- */
 .faq-col .faq-item + .faq-group { margin-top: 22px; }
+/* ---- Channel pages: "On this page" list (Dec 7) ---- */
+.page-toc { margin: var(--space-4) 0; padding: 18px 22px; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 10px; font-size: 0.95rem; }
+.page-toc-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-text); margin: 0 0 8px; }
+.guide-body .page-toc ol { display: block; margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+.guide-body .page-toc li { margin: 0 0 4px; break-inside: avoid; }
+.guide-body .page-toc a { color: var(--ink); text-decoration: none; border-bottom: 0; }
+.guide-body .page-toc a:hover { color: var(--gold-text); text-decoration: underline; }
+.guide-body h2[id] { scroll-margin-top: 96px; }
+@media (max-width: 640px) { .guide-body .page-toc ol { columns: 1; } }
+/* ---- Channel links: cards, guide pointer, homepage pills (Dec 8) ---- */
+.channel-row { margin: var(--space-4) 0; }
+.guides-hero .channel-row { margin: var(--space-4) 0 var(--space-5); }
+.channel-row-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-text); margin: 0 0 10px; }
+.channel-row-intro { font-size: 0.97rem; color: var(--muted); margin: -4px 0 12px; }
+.channel-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.channel-card { display: block; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.channel-card:hover, .channel-card:focus-visible { border-color: rgba(201, 162, 75, 0.7); box-shadow: 0 1px 2px rgba(23, 27, 36, 0.04), 0 8px 22px rgba(23, 27, 36, 0.07); }
+.channel-card-name { display: block; font-weight: 700; font-size: 1rem; }
+.channel-card-name::after { content: " \2192"; color: var(--gold-text); }
+.channel-card-desc { display: block; margin-top: 2px; font-size: 0.86rem; color: var(--muted); }
+.channel-pointer { margin-top: var(--space-4); padding: 16px 20px; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 10px; font-size: 0.98rem; }
+.channel-pointer p:last-child { margin: 0; }
+.channel-pointer a { color: var(--navy-text); border-bottom: 1px solid var(--gold); text-decoration: none; }
+.hero-channels-list li:has(a) { padding: 0; border-color: rgba(201, 162, 75, 0.55); }
+.hero-channels-list a { display: block; padding: 5px 12px; border-radius: 999px; color: var(--ink); text-decoration: none; transition: background 0.15s ease; }
+.hero-channels-list a:hover, .hero-channels-list a:focus-visible { background: var(--bg-alt); color: var(--navy-text); }
+@media (max-width: 640px) { .channel-cards { grid-template-columns: 1fr 1fr; } }
+.hero-channels-list li { white-space: nowrap; }
