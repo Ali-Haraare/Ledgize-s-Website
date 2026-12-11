@@ -1505,3 +1505,10 @@ p, li { text-wrap: pretty; }
 @media (max-width: 640px) { .channel-cards { grid-template-columns: 1fr 1fr; } }
 .hero-channels-list li { white-space: nowrap; }
 .channel-table td:nth-child(2) { white-space: nowrap; }
+/* ---- Footer: channel line (Dec 11) ---- */
+.footer-channels-wrap { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.footer-channels { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 0; font-size: 0.85rem; }
+.footer-channels-label { color: rgba(255, 255, 255, 0.5); margin-right: 2px; }
+.footer-channels a { color: rgba(255, 255, 255, 0.7); white-space: nowrap; }
+.footer-channels a:hover { color: #fff; }
+@media (max-width: 640px) { .site-footer { padding-bottom: 104px; } }

@@ -177,6 +177,30 @@ def channel_pointer(g):
     return channel_row(pages, "Bookkeeping by channel", "Each channel pays you differently. Read the full guide for yours:")
 
 
+STATIC_PAGES = ["index.html", "privacy.html", "terms.html", "404.html", "books-check.html", "books-check-thanks.html"]
+FOOTER_START, FOOTER_END = "<!-- footer-channels:start -->", "<!-- footer-channels:end -->"
+
+
+def update_footers():
+    """Write the 'Bookkeeping for' channel line into the footer of every static page.
+    Guides and channel pages copy the footer from privacy.html, so they follow."""
+    pages = channel_pages()
+    links = "\n          ".join(f'<a href="/channels/{c["slug"]}.html">{html.escape(c["channel"])}</a>' for c in pages)
+    block_html = (f"{FOOTER_START}\n    <div class=\"container footer-channels-wrap\">\n"
+                  f"      <p class=\"footer-channels\"><span class=\"footer-channels-label\">Bookkeeping for</span>\n          {links}\n      </p>\n"
+                  f"    </div>\n    {FOOTER_END}") if pages else f"{FOOTER_START}\n    {FOOTER_END}"
+    for name in STATIC_PAGES:
+        path = os.path.join(ROOT, name)
+        s = open(path, encoding="utf-8").read()
+        if FOOTER_START in s:
+            s = re.sub(re.escape(FOOTER_START) + r".*?" + re.escape(FOOTER_END), lambda m: block_html, s, flags=re.S)
+        else:
+            s, n = re.subn(r"(\n    </div>\n)(  </footer>)", lambda m: m.group(1) + "    " + block_html + "\n" + m.group(2), s, count=1)
+            if not n:
+                sys.exit(f"{name}: couldn't find the end of the footer")
+        open(path, "w", encoding="utf-8").write(s)
+
+
 def nice_date(d):
     return d.strftime("%B %-d, %Y")
 
@@ -418,6 +442,7 @@ def update_sitemap(guides):
 
 def main():
     drafts = "--drafts" in sys.argv
+    update_footers()
     parts = site_parts()
     all_guides = [parse(os.path.join(SRC, f)) for f in sorted(os.listdir(SRC)) if f.endswith(".html")]
     shown = [g for g in all_guides if drafts or not g["draft"]]
